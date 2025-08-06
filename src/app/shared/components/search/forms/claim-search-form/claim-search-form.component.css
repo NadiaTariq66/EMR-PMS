@@ -1,0 +1,29 @@
+ .searchFormFooter {
+     padding-top: 10px;
+ }
+
+ .searchFormFooter .clearSearchForm {
+     padding-top: 14px;
+ }
+
+ .searchFormFooter .clearSearchForm>a {
+     cursor: pointer;
+ }
+
+ .searchFormFooter .clearSearchForm>a:hover {
+     color: #15C17F !important;
+ }
+
+ .searchFormFooter .btn {
+     padding: 8px;
+     margin: 0;
+ }
+
+ .searchFormFooter .btn+.btn {
+     margin-left: 10px;
+ }
+
+
+
+
+ 

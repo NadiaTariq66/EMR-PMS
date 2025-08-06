@@ -1,0 +1,418 @@
+<div class="card-widget mb-15">
+  <div class="card-widget-header">
+          <i class="ic_grain"></i> Advance Directives
+          <div class="add-patient-dropdown">
+            <a *ngIf="this.codeStatusList.length==0" (click)="addCodeStatus('add',addEditCodeStatusPopup,{})" placement="top" ngbTooltip="Add Code Status"  class="ic_add_large"></a>
+        </div>
+      <div class="clearfix"></div>
+      </div>
+<div class="card-widget-body non-sorting-table">
+
+<div class="list code-status-list mt-20">
+    <ul>
+      <li>Code Status</li>
+      <li>Reviewed At</li>
+      <li>Effective Date</li>
+      <li>Comments</li>
+      <li>Created By</li>
+      <li>Last Modified</li>
+      
+    </ul>
+</div>
+<div class="list-body code-status-list-body active"  *ngFor="let codeStatus of codeStatusList">
+  <a>
+    <div>{{codeStatus.code_status=='partial_code'?'Partial Code':(codeStatus.code_status=='dnr'?'DNR':(codeStatus.code_status=='full_code'?'Full Code':(codeStatus.code_status=='none'?'None':(codeStatus.code_status=='refused'?'Refused':'Other'))))}}</div>
+    <div>{{codeStatus.date_reviewed| date:'MM/dd/yyyy h:mm a'}}</div>
+    <div>{{codeStatus.effective_date_directive| date:'MM/dd/yyyy h:mm a'}}</div>
+    <div>{{codeStatus.comments}}</div>
+    <div>{{codeStatus.created_by}}</div>
+    <div>{{codeStatus.updated | _Date:'MM/dd/yyyy h:mm a'}}</div>
+    </a>
+
+    <ul #listDropdown="ngbDropdown" ngbDropdown class="navbar-nav actionLinks">
+      <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" ngbDropdownToggle ></a>
+          <ul ngbDropdownMenu class="dropdown-menu" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" (click)="addCodeStatus('edit',addEditCodeStatusPopup,codeStatus)"><i class=" action-edit"></i> Edit</a></li>
+            <li><a class="dropdown-item"  (click)="deleteCodeStatus(codeStatus.id,deleteCodeStatusPopup)"><i class=" action-remove"></i> Delete</a></li>
+            <li><a class="dropdown-item"  (click)="codeStatusHistoryPopup(codeStatus.id,codeStatusHistorys)"><i class="fa fa-eye"></i>History</a></li>
+          </ul>
+      </li>
+  </ul>
+</div>
+
+</div>
+</div>
+
+<ng-template #addEditCodeStatusPopup let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">{{action == 'add' ? 'Add' : 'Edit'}} Advance Directives</h4>
+    <button type="button" class="close-gray" aria-label="Close" (click)="c('close')">
+      <span aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="sm-modal-body">
+      <form class="needs-validation" [formGroup]="codeStatusForm" >
+      <div class="form-row">
+              <div class="form-group col-md-4 mb-12">
+                <label for="code_status">Status Code</label>
+                <span class="fieldRequired">*</span>
+                <div class="ng-select-wrap" [ngClass]="{'is-invalid' : formSubmitted && codeStatusForm.controls['code_status'].status=='INVALID'}">
+                  <ng-select (change)="onStatusCodeChange($event)" [searchable]="false" [clearable]="false" formControlName="code_status"  class="custom mr-2" appendTo="body" id="code_status" [ngClass]="{ 'is-invalid': formSubmitted && codeStatusForm.controls['code_status'].status=='INVALID'}">
+                    <ng-option value="">Select</ng-option>
+                    <ng-option *ngFor="let code_status of codeStatusSettings" [value]="code_status.key">{{code_status.title}}</ng-option>
+                  </ng-select>
+              <div class="invalid-feedback">
+                <span *ngIf="codeStatusForm.controls['code_status']?.errors?.required">Please select Status Code</span>
+              </div>
+            </div>
+              </div>
+              <div class="form-group col-md-4 mb-12" *ngIf="this.cStatusForm.code_status.value=='other'">
+                <label for="lastName">Other Directives</label>
+                <span class="fieldRequired">*</span>
+                <input formControlName="other_directives" type="text" class="form-control" id="lastName"
+                  placeholder="Enter Directives"
+                  [ngClass]="{ 'is-invalid': formSubmitted && codeStatusForm.controls['other_directives'].status=='INVALID'}">
+                <div class="invalid-feedback">
+                  <span *ngIf="codeStatusForm.controls['other_directives']?.errors?.required">Directives are required</span>
+                </div>
+              </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group col-md-4 mb-3">
+          <app-datetimepicker [label]="'Reviewed At'" [formControlID]="this.cStatusForm.date_reviewed"
+            [formControlValue]="this.cStatusForm.date_reviewed.value" [isTimePicker]="true" [isMeridian]="true"
+            [isRequired]="true" [formSubmitted]="formSubmitted"
+            (date_selected)="changePaymentDueRadio($event)"></app-datetimepicker>
+        </div>
+        <div class="form-group col-md-4 mb-3">
+          <app-datetimepicker [label]="'Effective Date of Directive'" [formControlID]="this.cStatusForm.effective_date_directive"
+            [formControlValue]="this.cStatusForm.effective_date_directive.value" [isTimePicker]="true" [isMeridian]="true"
+            [isRequired]="false" [formSubmitted]="formSubmitted"
+            (date_selected)="changePaymentDueRadio($event)"></app-datetimepicker>
+        </div>
+      
+      </div>
+      <div class="sub-heading codeStatusHeader"><i class="ic_grain"></i> Statement Header</div>
+      <div class="form-row">
+        
+        <div class="form-group col-md-2 mr-20 mb-3">
+          <label for="lastName">Place on Life Support</label>
+          <div class="form-row" [ngClass]="{'verifyBy':(this.cStatusForm.code_status.value=='dnr' ||
+          this.cStatusForm.code_status.value=='none' || this.cStatusForm.code_status.value=='refused')}">
+            <div class="form-group col-md-6 mb-3">
+              <label class="form-radio mt10">yes
+                <input formControlName="life_support" type="radio" id="payment_due"
+                  value="1" name="life_support">
+                <span class="checkmark"></span> </label>
+            </div>
+            <div class="form-group col-md-6 mb-3">
+              <label class="form-radio mt10">No
+                <input formControlName="life_support" type="radio" id="payment_due"
+                  value="0" name="life_support">
+                <span class="checkmark"></span> </label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group col-md-2 mr-20 mb-3">
+          <label for="lastName">Antibiotics</label>
+          <div class="form-row" [ngClass]="{'verifyBy':(this.cStatusForm.code_status.value=='dnr' ||
+          this.cStatusForm.code_status.value=='none' || this.cStatusForm.code_status.value=='refused')}">
+            <div class="form-group col-md-6 mb-3">
+              <label class="form-radio mt10">yes
+                <input formControlName="antibiotics" type="radio" id="payment_due"
+                  value="1" name="antibiotics">
+                <span class="checkmark"></span> </label>
+            </div>
+            <div class="form-group col-md-6 mb-3">
+              <label class="form-radio mt10">No
+                <input formControlName="antibiotics" type="radio" id="payment_due"
+                  value="0" name="antibiotics">
+                <span class="checkmark"></span> </label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group col-md-2 mr-20 mb-3">
+          <label for="lastName">IV fluid and support</label>
+          <div class="form-row" [ngClass]="{'verifyBy':(this.cStatusForm.code_status.value=='dnr' ||
+          this.cStatusForm.code_status.value=='none' || this.cStatusForm.code_status.value=='refused')}">
+            <div class="form-group col-md-6 mb-3">
+              <label class="form-radio mt10">yes
+                <input formControlName="iv_fluid" type="radio" id="payment_due"
+                  value="1" name="iv_fluid">
+                <span class="checkmark"></span> </label>
+            </div>
+            <div class="form-group col-md-6 mb-3">
+              <label class="form-radio mt10">No
+                <input formControlName="iv_fluid" type="radio" id="payment_due"
+                  value="0" name="iv_fluid">
+                <span class="checkmark"></span> </label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group col-md-2 mr-20 mb-3">
+          <label for="lastName">Tube feedings</label>
+          <div class="form-row" [ngClass]="{'verifyBy':(this.cStatusForm.code_status.value=='dnr' ||
+          this.cStatusForm.code_status.value=='none' || this.cStatusForm.code_status.value=='refused')}">
+            <div class="form-group col-md-6 mb-3">
+              <label class="form-radio mt10">yes
+                <input formControlName="intubation" type="radio" id="payment_due"
+                  value="1" name="intubation">
+                <span class="checkmark"></span> </label>
+            </div>
+            <div class="form-group col-md-6 mb-3">
+              <label class="form-radio mt10">No
+                <input formControlName="intubation" type="radio" id="payment_due"
+                  value="0" name="intubation">
+                <span class="checkmark"></span> </label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group col-md-2 mr-20 mb-3">
+          <label for="lastName">Tube feedings</label>
+          <div class="form-row" [ngClass]="{'verifyBy':(this.cStatusForm.code_status.value=='dnr' ||
+           this.cStatusForm.code_status.value=='refused')}">
+            <div class="form-group col-md-6 mb-3">
+              <label class="form-radio mt10">yes
+                <input formControlName="blood_products" type="radio" id="payment_due"
+                  value="1" name="blood_products">
+                <span class="checkmark"></span> </label>
+            </div>
+            <div class="form-group col-md-6 mb-3">
+              <label class="form-radio mt10">No
+                <input formControlName="blood_products" type="radio" id="payment_due"
+                  value="0" name="blood_products">
+                <span class="checkmark"></span> </label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sub-heading codeStatusHeader"><i class="ic_grain"></i> Verified By</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-radio">Verified with patient and in current
+            <input type="radio" (change)="verifiedByChange($event.target.value)" name="verified_by"
+              formControlName="verified_by" id="practice" value="by_patient">
+            <span class="checkmark"></span> </label>
+        </div>
+        </div>
+      <div class="form-row">
+        <div class="form-group col-md-3">
+          <label class="form-radio">Verified with family only
+            <input type="radio" (change)="verifiedByChange($event.target.value)" name="verified_by" formControlName="verified_by"
+              id="practice" value="by_family">
+            <span class="checkmark"></span> </label>
+        </div>
+        <div class="form-group col-md-9" [ngClass]="{'verifyBy':this.cStatusForm.verified_by.value!='by_family'}">
+          <div class="form-row">
+            <app-list-options-dropdown class="col-md-3" [bindValueKey]="'title'" [form]="codeStatusForm"
+              [formSubmitted]="formSubmitted" [isSearchable]="false" [isClearable]="false" [label]="'Title'"
+              [controlName]="'family_member_name_prefix'" [list_option_id]="'titles'"></app-list-options-dropdown>
+              <div class="form-group col-md-3 mb-3">
+                <label for="firstName">First Name</label>
+                <input formControlName="family_member_first_name" placeholder="Type Here.." type="text" class="form-control"
+                  [ngClass]="{'is-invalid' : formSubmitted && codeStatusForm.controls['family_member_first_name'].status=='INVALID'}">
+                <div class="invalid-feedback">
+                  First Name is required
+                </div>
+              </div>
+                <div class="form-group col-md-3 mb-3">
+                  <label for="lName">Last Name</label>
+                  <input formControlName="family_member_last_name" placeholder="Type Here.." type="text" class="form-control"
+                    [ngClass]="{'is-invalid' : formSubmitted && codeStatusForm.controls['family_member_last_name'].status=='INVALID'}">
+                  <div class="invalid-feedback">
+                    Last Name is required
+                  </div>
+                </div>
+            <div class="form-group col-md-3 mb-3">
+              <label for="relation">Relationship</label>
+              <div class="ng-select-wrap"
+                [ngClass]="{ 'is-invalid': formSubmitted && this.cStatusForm.family_member_relationship.status=='INVALID'}">
+                <ng-select [searchable]="false" [clearable]="false" formControlName="family_member_relationship" class="custom"
+                  [ngClass]="{'is-invalid' : formSubmitted && codeStatusForm.controls['family_member_relationship'].status=='INVALID'}"
+                  id="inlineFormCustomSelectPref">
+                  <ng-option value="">Choose..</ng-option>
+                  <ng-option [value]="relation.option_id"
+                    *ngFor="let relation of relationshipList">{{relation.title}}</ng-option>
+                </ng-select>
+                <div class="invalid-feedback">
+                  Relationship is required
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+        <div class="form-row">
+          <div class="form-group col-md-3 col">
+            <label class="form-radio">Verified by medical records only
+              <input type="radio" (change)="verifiedByChange($event.target.value)" name="verified_by" formControlName="verified_by"
+                id="practice" value="by_medical_records">
+              <span class="checkmark"></span> </label>
+          </div>
+        </div>
+        <div class="sub-heading codeStatusHeader"><i class="ic_grain"></i> Status</div>
+        <div class="form-row">
+          <div class="form-group col-md-2">
+            <label class="form-radio mt10">Reviewed
+              <input formControlName="reviewed_status" type="radio" id="payment_due" value="reviewed"
+                name="reviewed_status">
+              <span class="checkmark"></span> </label>
+          </div>
+          <div class="form-group col-md-3">
+            <label class="form-radio mt10">Reviewed detailed document
+              <input formControlName="reviewed_status" type="radio" id="payment_due" value="reviewed_detailed_document"
+                name="reviewed_status">
+              <span class="checkmark"></span> </label>
+          </div>
+        </div>
+        <div class="sub-heading codeStatusHeader"><i class="ic_grain"></i>Documents (Limit 50 MB)</div>
+        <div class="form-row">
+          <div class="col-md-6 mb-3">
+            <div class="upload-panel ng-binding">
+              <label for="task_attachment">
+                <span class="upload-image"></span>
+                <input (change)="onChangeAttachment($event)" id="task_attachment" type="file" style="display:none;"
+                  class="form-control" multiple>
+              </label>
+            </div>
+            <div class="d-flex">
+            <div class="mr-4 attachFiles" *ngFor="let file of attachedFiles">
+              {{ file.name }}
+              <button type="button" class="close-gray attachment-close" aria-label="Close" (click)="removeAttachedFile(file)">
+                <!-- <span aria-hidden="true">&times;</span> -->
+              </button>
+            </div>
+            </div>
+          </div>
+        </div>
+      <div class="form-row">
+      <div class="form-group col-md-12 mb-12">
+          <label for="comment">Comments</label>
+          <span *ngIf="this.cStatusForm.code_status.value == 'partial_code' || this.cStatusForm.code_status.value == 'Partial Code'" class="fieldRequired">*</span>
+          <textarea formControlName="comments" maxlength="500" [ngClass]="{'is-invalid' : formSubmitted && codeStatusForm.controls['comments'].status=='INVALID'}" class="form-control" id="comment" rows="5"></textarea>
+          <div class="invalid-feedback"> 
+            <span *ngIf="codeStatusForm.controls['comments']?.errors?.required">Please provide comments</span>
+          </div>
+      </div>
+    </div>
+    <div class="pull-right">
+      <small *ngIf="!this.cStatusForm.comments.value" style="display:inline">Input limit is 500 characters</small>
+      <small *ngIf="this.cStatusForm.comments.value" style="display:inline">Remaining characters : {{500 - this.cStatusForm.comments.value.length}}</small>
+    </div>
+      </form>
+  </div>
+  
+  <div class="modal-footer">
+      <button type="button" class="btn btn-primary" (click)="saveCodeStatus()">Save</button>
+  </div>
+</ng-template>
+
+<ng-template #deleteCodeStatusPopup let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title" id="specialty-modal-basic-title">Remove Advance Directive</h4>
+    <button type="button" class="close-gray" aria-label="Close" (click)="c('Cross click')">
+      <span aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="sm-modal-body">
+    <span>Are you sure you want to delete the selected Advance Directives?</span>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-primary" (click)="c('delete')">Yes</button>
+    <button type="button" class="btn btn-default" (click)="c('Save click')">No</button>
+  </div>
+  </ng-template>
+  <ng-template #codeStatusHistorys let-c="close" let-d="dismiss">
+    <div class="modal-header">
+      <h4 class="modal-title" id="specialty-modal-basic-title">Advance Directives History</h4>
+      <button type="button" class="close-gray" aria-label="Close" (click)="c('Cross click')">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="sm-modal-body">
+    <!-- <div class="card-widget mb-15"> -->
+      <!-- <div class="card-widget-header">
+        <i class="ic_grain"></i> Code Status History
+        <div class="clearfix"></div>
+      </div> -->
+      <div class="card-widget-body non-sorting-table">
+    
+        <div class="list code-status-history-list mt-20">
+          <ul>
+            <li>Code Status</li>
+            <li>Reviewed At</li>
+            <li>Effective Date</li>
+            <li>Created</li>
+            <li>Updated</li>
+    
+          </ul>
+        </div>
+        <div [perfectScrollbar]="scrollConfig" style="position: relative; height: 280px;">
+        <div class="list-body code-status-history-list-body active" *ngFor="let codeStatus of codeStatusHistory; let i = index;">
+          <a>
+            <div>
+              <div class="row">
+                <div class="col-sm-1">
+                  <a *ngIf="codeStatusHistory.length>0" class="collapse-link"
+                    [ngClass]="{'ic-sm-plus':(collapsible[i]==false||!collapsible[i]),'ic-sm-minus':collapsible[i]==true}"
+                    (click)="collapsible[i] = !collapsible[i]"></a>
+                </div>
+                <div class="col">{{codeStatus.code_status}}</div>
+              </div>
+            </div>
+            <div>{{codeStatus.date_reviewed| date:'MM/dd/yyyy h:mm a'}}</div>
+            <div>{{codeStatus.effective_date_directive| date:'MM/dd/yyyy h:mm a'}}</div>
+            <div>{{codeStatus.created_by}}</div>
+            <div>{{codeStatus.updated | _Date:'MM/dd/yyyy h:mm a'}}</div>
+          </a>
+          <ng-container *ngIf="(collapsible[i]==true)">
+            <div class="collapse-panel mb-2 mt-2">
+              <div class="collapse-grid-row">
+                <div class="collapse-grid-cell mb-2"><span class="codeHistoryFont">Place on life support: </span>  {{codeStatus.life_support==false?'No':'Yes' }}</div>
+                <div class="collapse-grid-cell mb-2"><span class="codeHistoryFont">Tube feedings: </span>  {{codeStatus.intubation==false?'No':'Yes'}}</div>
+                <div class="collapse-grid-cell mb-2"><span class="codeHistoryFont">Verified By: </span>  {{codeStatus.verified_by}}</div>
+                <div class="collapse-grid-cell mb-2"><span class="codeHistoryFont">Status: </span>  {{codeStatus.reviewed_status}}</div>
+              </div>
+              <div class="collapse-grid-row">
+                <div class="collapse-grid-cell mb-2"><span class="codeHistoryFont">Antibiotics: </span> {{codeStatus.antibiotics==false?'No':'Yes'}}</div>
+                <div class="collapse-grid-cell mb-2"><span class="codeHistoryFont">Blood/blood products: </span>  {{codeStatus.blood_products==false?'No':'Yes'}}</div>
+                <div class="collapse-grid-cell mb-2"><span class="codeHistoryFont">IV fluid and support: </span>{{codeStatus.iv_fluid==false?'No':'Yes'}}</div>
+                <div class="collapse-grid-cell mb-2"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group col-md-12"> 
+                  <span class="codeHistoryFont">Documents: </span>
+                  <span class="mr-1 customLink" *ngFor="let file of codeStatus.attached_documents">
+                   <span (click)="openImagePopup(file)">{{ file.name+','}}</span> 
+                  </span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group col-md-12">
+                  <div><span class="codeHistoryFont">Comments: </span> {{codeStatus.comments}}</div>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+  <ng-template #imagePopup let-c="close" let-d="dismiss">
+    <div class="modal-header">
+      <h4 class="modal-title" id="specialty-modal-basic-title">{{documentTitle}}</h4>
+      <button type="button" class="close-gray" aria-label="Close" (click)="c('Cross click')">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="sm-modal-body">
+      <div class="container2">
+        <iframe class="responsive-iframe" [src]='viewDocURL | SafeUrl'></iframe>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-primary" (click)="c('Save click')">Ok</button>
+    </div>
+  </ng-template>

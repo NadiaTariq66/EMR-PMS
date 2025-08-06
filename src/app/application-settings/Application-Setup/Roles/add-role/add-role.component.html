@@ -1,0 +1,141 @@
+
+<div class="card-widget mt-15 mb-15">
+  <div class="card-widget-header">
+      <span *ngIf="roleID && roleID!=''"><i class="ic_grain" ></i> Edit Role</span>
+      <span *ngIf="!roleID"><i class="ic_grain" ></i> Add Role</span>
+  <div class="pull-right">
+      <button type="button" class="close-gray" aria-label="Close" (click)="closeRole()">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="card-widget-body">
+		<form class="needs-validation" novalidate="" [formGroup]="roleForm">
+            <div class="form-row">
+              <div class="form-group col-md-2 mb-2">
+                <label>User Type</label>
+                <span class="fieldRequired">*</span>
+                <div class="ng-select-wrap" [ngClass]="{ 'is-invalid': formSubmitted && this.form.user_type_id.status=='INVALID'}">
+                  <ng-select [clearable]="false"  class="custom" placeholder="Choose.." formControlName="user_type_id" [ngClass]="{ 'is-invalid': formSubmitted && this.form.user_type_id.status=='INVALID'}">
+                      <ng-option [value]="userType.id" *ngFor="let userType of userTypesList">{{userType.title}}</ng-option>
+                  </ng-select> 
+                  <div class="invalid-feedback">
+                    User Type is required
+                  </div>
+                </div>
+              </div>
+              <div class="form-group col-md-2 mb-2">
+                <label for="title">Title</label>
+                <span class="fieldRequired">*</span>
+                <input formControlName="title" type="text" maxlength="60" class="form-control" id="title" placeholder="Enter Title"  [ngClass]="{ 'is-invalid': formSubmitted && roleForm.controls['title'].status=='INVALID' }">
+                <div class="invalid-feedback">
+                  Title is required.
+                </div>            
+              </div>
+              <div class="form-group col-md-3 mb-3">
+                <label for="description">Description</label>
+                <input formControlName="description" type="text" class="form-control" id="description" placeholder="Enter Description">            
+              </div>
+              <div class="col-md-1">
+	              <div class="form-check mt33">
+	              	<input formControlName="active" class="form-check-input" id="" type="checkbox" >
+                  <span class="checkmark"></span>
+	              	<label class="form-check-label" for=""> Active </label>
+	              </div>
+          	  </div>
+              <div class="col-md-2">
+	              <div class="form-check mt33">
+	              	<input formControlName="is_system_defined" (change)="onChangeIsSystemDefined($event)" class="form-check-input" id="" type="checkbox" >
+                  <span class="checkmark"></span>
+	              	<label class="form-check-label" for=""> System Defined </label>
+	              </div>
+          	  </div>
+              <div class="form-group col-md-2 mb-2" *ngIf="this.form.is_system_defined.value">
+                <label>Practice Type</label>
+                <span class="fieldRequired">*</span>
+                <div class="ng-select-wrap" [ngClass]="{ 'is-invalid': formSubmitted && this.form.practice_type_id.status=='INVALID'}">
+                  <ng-select [clearable]="false"  class="custom" placeholder="Choose.." formControlName="practice_type_id" [ngClass]="{ 'is-invalid': formSubmitted && this.form.practice_type_id.status=='INVALID'}">
+                      <ng-option [value]="practiceType.id" *ngFor="let practiceType of practiceTypes">{{practiceType.title}}</ng-option>
+                  </ng-select> 
+                  <div class="invalid-feedback">
+                    Practice Type is required
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+         
+          <ng-container *ngFor="let module of allModules; let i = index">
+          <div *ngIf="isAllowModule(module)">
+            <div class="collapse-panel">
+              <div class="module-title"><span>{{module.title}}</span></div>
+              <div>
+                Select <span class="selected-link" (click)="selectAllModule(module,true)">All</span> | <span class="selected-link" (click)="selectAllModule(module,false)">None</span>
+              </div>
+              <div class="collapse-btn-col">
+                <a (click)="collapsible[i] = !collapsible[i]" [ngClass]="{'active': collapsible[i]}" class="collapse-btn">Collapse Button</a>
+              </div>
+            </div>
+            <div [ngbCollapse]="collapsible[i]?collapsible[i] : false"> 
+              <div class="table-responsive">
+                <table class="table">
+                  <tbody>
+                    <tr *ngFor="let screen of module['children']; let j = index">
+                      <td>{{screen.title}}</td>
+                      <td *ngFor="let screenOptions of screen['children']" class="table-data">
+                        <div [ngClass]="{'mr-2' : (screenOptions.alias == 'specific_locations') || screenOptions.alias == 'specific_providers' || screenOptions.alias == 'specific_plans'}" class="form-check inline">
+                          <input (change)="onChangeScreenOption(screen,screenOptions)" [attr.disabled]="(screenOptions.alias != 'view' && screenOptions.isDisabled) ? true : null" [(ngModel)]="screenOptions.is_selected" class="form-check-input" type="checkbox" >
+                          <span class="checkmark"></span>
+                          <label class="form-check-label" for=""> {{screenOptions.title}}</label>
+                        </div>
+                        <div class="inline ng-select-wrap" *ngIf="(screenOptions.alias == 'specific_locations' && screenOptions.is_selected)" [ngClass]="{ 'is-invalid': formSubmitted && screenOptions?.required}">
+                          <ng-select multiple="true" [closeOnSelect]="false" (change)="onChange(screenOptions)" (remove)="onClear(screenOptions)" (clear)="onClear(screenOptions)" [(ngModel)]="screenOptions.permission_data.locations" class="custom" placeholder="Choose..">
+                            <ng-option [value]="obj.id" *ngFor="let obj of locationsList">{{obj.name}}</ng-option>
+                          </ng-select> 
+                          <div *ngIf="screenOptions?.required" class="invalid-feedback">
+                            Specific locations are required
+                          </div>
+                        </div>
+                        <div class="inline ng-select-wrap" *ngIf="(screenOptions.alias == 'specific_providers' && screenOptions.is_selected)" [ngClass]="{ 'is-invalid': formSubmitted && screenOptions?.required}">
+                          <ng-select multiple="true" [closeOnSelect]="false" (change)="onChange(screenOptions)" (remove)="onClear(screenOptions)" (clear)="onClear(screenOptions)" [(ngModel)]="screenOptions.permission_data.providers" class="custom" placeholder="Choose..">
+                            <ng-option [value]="obj.User.id" *ngFor="let obj of  providersList">{{obj.User.name}}</ng-option>
+                          </ng-select> 
+                          <div *ngIf="screenOptions?.required" class="invalid-feedback">
+                            Specific providers are required
+                          </div>
+                        </div>
+                        <div class="inline ng-select-wrap" *ngIf="(screenOptions.alias == 'specific_plans' && screenOptions.is_selected)" [ngClass]="{ 'is-invalid': formSubmitted && screenOptions?.required}">
+                          <ng-select multiple="true" [closeOnSelect]="false" (change)="onChange(screenOptions)" (remove)="onClear(screenOptions)" (clear)="onClear(screenOptions)" [(ngModel)]="screenOptions.permission_data.plans" class="custom" placeholder="Choose..">
+                            <ng-option [value]="obj.id" *ngFor="let obj of plansList">{{obj.name}}</ng-option>
+                          </ng-select> 
+                          <div *ngIf="screenOptions?.required" class="invalid-feedback">
+                            Specific plans are required
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+          <div class="text-right mt-15">
+            <button type="button" class="btn-normal btn-primary" (click)="saveRole()">Save</button>
+            <button *ngIf="roleID && roleID!=''" type="button" class="btn-normal btn-primary" (click)="copyRole(copyRolePopupContent)">Save As</button>
+          </div>
+	  </div>
+	</div>
+
+  <ng-template #copyRolePopupContent let-c="close" let-d="dismiss">
+    <div class="modal-header">
+      <h4 class="modal-title" id="modal-basic-title">Save Role As</h4>
+      <button type="button" class="close-gray" aria-label="Close" (click)="c('Cross click')">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="sm-modal-body">
+      <app-copy-role [popupSettings]="this.popupSettings" [roleObj]="roleObj" [isFromEditRole]="true" (onCopyRole)="onCopyRole($event)"></app-copy-role>
+    </div>
+  </ng-template>

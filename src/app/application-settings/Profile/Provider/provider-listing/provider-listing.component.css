@@ -1,0 +1,34 @@
+
+.provider-list > ul li:nth-child(1),.provider-list-body a div:nth-child(1){width: 15%;}
+.provider-list > ul li:nth-child(2),.provider-list-body a div:nth-child(2){width: 8%;}
+.provider-list > ul li:nth-child(3),.provider-list-body a div:nth-child(3){width: 15%;}
+.provider-list > ul li:nth-child(4),.provider-list-body a div:nth-child(4){width: 10%;}
+.provider-list > ul li:nth-child(5),.provider-list-body a div:nth-child(5){width: 20%;}
+.provider-list > ul li:nth-child(6),.provider-list-body a div:nth-child(6){width: 15%;}
+.provider-list > ul li:nth-child(7),.provider-list-body a div:nth-child(7){width: 8%;}
+.provider-list > ul li:nth-child(8),.provider-list-body a div:nth-child(8){width: 10%;}
+.provider-list > ul li:nth-child(8),.provider-list-body a div:nth-child(8){width: 10%;}
+
+
+.user-list > ul li:nth-child(1),.user-list-body a div:nth-child(1){width: 15%;}
+.user-list > ul li:nth-child(2),.user-list-body a div:nth-child(2){width: 12%;}
+.user-list > ul li:nth-child(3),.user-list-body a div:nth-child(3){width: 8%;}
+.user-list > ul li:nth-child(4),.user-list-body a div:nth-child(4){width: 8%;}
+.user-list > ul li:nth-child(5),.user-list-body a div:nth-child(5){width:10%;}
+.user-list > ul li:nth-child(6),.user-list-body a div:nth-child(6){width: 18%;}
+.user-list > ul li:nth-child(7),.user-list-body a div:nth-child(7){width: 10%;}         
+.user-list > ul li:nth-child(8),.user-list-body a div:nth-child(8){width: 10%;}
+.user-list > ul li:nth-child(9),.user-list-body a div:nth-child(9){width: 10%;}
+
+.contacts-col span {
+    display: inline-block;
+}
+.phone-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.phone-number {
+    min-width: 125px;
+    display: inline-block;
+}

@@ -1,0 +1,6 @@
+
+.fee-schedule-list > ul li:nth-child(1), .fee-schedule-list-body a div:nth-child(1){width: 40%;}
+.fee-schedule-list > ul li:nth-child(2), .fee-schedule-list-body a div:nth-child(2){width: 30%;}
+.fee-schedule-list > ul li:nth-child(3), .fee-schedule-list-body a div:nth-child(3){width: 15%;}
+.fee-schedule-list > ul li:nth-child(4), .fee-schedule-list-body a div:nth-child(4){width: 15%;}
+

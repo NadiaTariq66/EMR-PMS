@@ -1,0 +1,4 @@
+.practice-users-list > ul li:nth-child(1), .practice-users-list-body a div:nth-child(1){width: 20%;}
+.practice-users-list > ul li:nth-child(2), .practice-users-list-body a div:nth-child(2){width: 20%;}
+.practice-users-list > ul li:nth-child(3), .practice-users-list-body a div:nth-child(3){width: 20%;}
+.practice-users-list > ul li:nth-child(4), .practice-users-list-body a div:nth-child(4){width: 40%;}

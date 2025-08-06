@@ -1,0 +1,66 @@
+<div id="acuant-loader" class="row text-center" *ngIf="this.loader">
+  <div class="col-md-12">
+    <div class="loader" style="margin: 10% 0 0 45%"></div>
+  </div>
+</div>
+<div id="camera-btn" class="row text-center" *ngIf="this.cameraBtn" style="margin:10% 0 10% 0">
+  <div class="col-md-6 btn-group">
+    <button class="btn btn-success mr-2" (click)="openFrontCamera()">Passive Liveness</button>
+    <button class="btn btn-success mr-2" (click)="openCamera()">Open Camera</button>
+  </div>
+</div>
+<div id="camera" *ngIf="this.camera" style="display:block;">
+  <video id="acuant-player" controls autoplay style="display:none;" playsinline></video>
+  <div class="row">
+    <div class="col-md-12 text-center">
+      <canvas id="acuant-video-canvas" width="100%" height="auto"></canvas>
+    </div>
+  </div>
+</div>
+<div id="result-face" *ngIf="resultFace" style="display:block;">
+  <div class="row from-group text-center mt-2">
+    <label class="col-md-2" for="face-score">Score: </label>
+    <input class="form-control col-md-3" id="face-score" value="" /><span>{{faceScore}}</span><br/>
+    <label class="col-md-2" for="face-result">Result: </label>
+    <input class="form-control col-md-3" id="face-result" value="" />
+    <span>{{faceResult}}</span><br/>
+  </div>
+  <div class="row from-group text-center mt-2">
+    <label class="col-md-2" for="face-error-code">Error Code: </label>
+    <input class="form-control col-md-3" id="face-error-code" value="" />
+    <span>{{faceErrorCode}}</span><br/>
+
+    <label class="col-md-2" for="face-error-description">Description: </label>
+    <textarea class="form-control col-md-3" id="face-error-description" value="{{faceErrorDescription}}"></textarea>
+
+  </div>
+  <div class="row from-group text-center">
+    <label class="col-md-2" for="face-transaction">TransactionId: </label>
+    <input class="form-control col-md-3" id="face-transaction" value="{{faceTransaction}}" />
+  </div>
+</div>
+<div id="result-id" *ngIf="this.result" style="display:block;">
+  <div class="row text-center">
+    <div class="col-md-12">
+      <canvas id="result-canvas" [width]="canvasWidth" [height]="canvasHeight"></canvas>
+    </div>
+  </div>
+  <div class="row text-center">
+    <div class="col-md-4">
+      <label for="sharpness">Sharpness: </label>
+      <input id="sharpness" value="" />
+      <span>{{sharpnessInput}}</span>
+      
+    </div>
+    <div class="col-md-4">
+      <label for="glare">Glare: </label>
+      <input id="glare" value="" />
+      <span>{{glareInput}}</span>
+    </div>
+    <div class="col-md-4">
+      <label for="dpi">DPI: </label>
+      <input id="dpi" value="" />
+      <span>{{dpiInput}}</span>
+    </div>
+  </div>
+</div>

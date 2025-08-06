@@ -1,0 +1,91 @@
+
+.plan-list > ul li:nth-child(1), .plan-list-body a div:nth-child(1){width: 18%;}
+.plan-list > ul li:nth-child(2), .plan-list-body a div:nth-child(2){width: 17%;}
+.plan-list > ul li:nth-child(3), .plan-list-body a div:nth-child(3){width: 15%;}
+.plan-list > ul li:nth-child(4), .plan-list-body a div:nth-child(4){width: 20%;}
+.plan-list > ul li:nth-child(5), .plan-list-body a div:nth-child(5){width: 15%;}
+.plan-list > ul li:nth-child(6), .plan-list-body a div:nth-child(6){width: 15%;}
+
+
+
+
+/* .plan-list.isDentalEnabled > ul li:nth-child(5), .plan-list-body.isDentalEnabled a div:nth-child(5){width: 15%;}
+.plan-list.isDentalEnabled > ul li:nth-child(3), .plan-list-body.isDentalEnabled a div:nth-child(3){width: 10%;}
+.plan-list.isDentalEnabled > ul li:nth-child(6), .plan-list-body.isDentalEnabled a div:nth-child(6){width: 15%;}
+.plan-list.isDentalEnabled > ul li:nth-child(7), .plan-list-body.isDentalEnabled a div:nth-child(7){width: 15%;} */
+
+.plan-list.import-insurance > ul li:nth-child(1){width: 15%;}
+.plan-list.import-insurance > ul li:nth-child(2){width: 20%;}
+.plan-list.import-insurance > ul li:nth-child(3){width: 20%;}
+.plan-list.import-insurance > ul li:nth-child(4){width: 20%;}
+.plan-list.import-insurance > ul li:nth-child(5){width: 20%;}
+.plan-list.import-insurance > ul li:nth-child(6){width: 20%;}
+
+.plan-list.import-insurance.isDentalEnabled > ul li:nth-child(4){width: 17%;}
+.plan-list.import-insurance.isDentalEnabled > ul li:nth-child(5){width: 15%;}
+.plan-list.import-insurance.isDentalEnabled > ul li:nth-child(6){width: 15%;}
+.plan-list.import-insurance.isDentalEnabled > ul li:nth-child(7){width: 13%;}
+
+.plan-list-body.import-insurance a div:nth-child(1){width: 15%;}
+.plan-list-body.import-insurance a div:nth-child(2){width: 20%;}
+.plan-list-body.import-insurance a div:nth-child(3){width: 17%;}
+.plan-list-body.import-insurance a div:nth-child(4){width: 20%;}
+.plan-list-body.import-insurance a div:nth-child(5){width: 19%;}
+.plan-list-body.import-insurance a div:nth-child(6){width: 18%;}
+.plan-list-body.import-insurance a div:nth-child(7){width: 20%;}
+
+
+.plan-list-body.import-insurance.isDentalEnabled a div:nth-child(6){width: 13%;}
+.plan-list-body.import-insurance.isDentalEnabled a div:nth-child(7){width: 15%;}
+.plan-list-body.import-insurance.isDentalEnabled a div:nth-child(8){width: 13%;}
+
+
+.importInsurance-collapse-list-body a {
+    background: #fbfaae !important;
+    font-weight: 500;
+    padding-left: 32px;
+   
+}
+.importInsurance-collapse-detailed a  {
+    background: #fafdd7 !important;
+    padding-left: 32px;
+}
+.importInsurance-collapse-list-body a > div:nth-child(1), .importInsurance-collapse-detailed a > div:nth-child(1) {width: 45px !important;}
+.importInsurance-collapse-list-body a > div:nth-child(2), .importInsurance-collapse-detailed a > div:nth-child(2){width: 36.9%;}
+.importInsurance-collapse-list-body a > div:nth-child(3), .importInsurance-collapse-detailed a > div:nth-child(3){width: 20%;}
+.importInsurance-collapse-list-body a > div:nth-child(4), .importInsurance-collapse-detailed a > div:nth-child(4){width: 20%;}
+.importInsurance-collapse-list-body a > div:nth-child(5), .importInsurance-collapse-detailed a > div:nth-child(5){width: 20%;}
+
+.ic-sm-plus,.ic-sm-minus {
+    margin-bottom: -37%;
+}
+.noData {
+    text-align: center;
+    height: 30px;
+    padding-top: 6px;
+    background: #fafdd7 !important;
+}
+.empty-address {
+    width: 5px !important;
+    padding-left: 24px !important;
+}
+.import-fee-schedule-unselected {
+    margin-top: 8px !important;
+}
+.scrollableDiv {
+    max-height: 418px;
+    overflow-y: auto;
+}
+
+
+.plan-list.isFinancialClassEnabled > ul li:nth-child(1), .plan-list-body.isFinancialClassEnabled a div:nth-child(1){width: 16% !important;}
+.plan-list.isFinancialClassEnabled > ul li:nth-child(2), .plan-list-body.isFinancialClassEnabled a div:nth-child(2){width: 15% !important;}
+.plan-list.isFinancialClassEnabled > ul li:nth-child(5), .plan-list-body.isFinancialClassEnabled a div:nth-child(5){width: 14% !important;}
+.plan-list.isFinancialClassEnabled > ul li:nth-child(3), .plan-list-body.isFinancialClassEnabled a div:nth-child(3){width: 10% !important;}
+.plan-list.isFinancialClassEnabled > ul li:nth-child(6), .plan-list-body.isFinancialClassEnabled a div:nth-child(6){width: 15% !important;}
+.plan-list.isFinancialClassEnabled > ul li:nth-child(7), .plan-list-body.isFinancialClassEnabled a div:nth-child(7){width: 10% !important;}
+.action-view-plan{
+    width: 15px;
+    position: relative;
+    top: 5px;
+}

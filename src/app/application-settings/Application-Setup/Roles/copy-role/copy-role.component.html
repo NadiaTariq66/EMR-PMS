@@ -1,0 +1,21 @@
+<form class="needs-validation" [formGroup]="copyRoleForm" >
+   <div class="form-row">
+     <div class="form-group col-md-12 mb-12">
+       <label for="title">Title</label>
+       <span class="fieldRequired">*</span>
+       <input type="text" name="title" formControlName="title" maxlength="60"  class="form-control" id="title" [ngClass]="{ 'is-invalid': formSubmitted && this.form.title.status=='INVALID' }">
+     <div class="invalid-feedback">
+       <span *ngIf="copyRoleForm.controls['title']?.errors?.required">Title is required.</span>
+       <span *ngIf="copyRoleForm.controls['title']?.errors?.maxlength">The maximum length for this field is 60.</span>
+     </div>
+     </div>
+   </div>
+   <div class="form-row">
+   <div class="form-group col-md-12 mb-12">
+       <label for="description">Description</label>
+       <textarea formControlName="description" class="form-control" id="description" rows="5"></textarea>
+   </div>
+ </div>
+</form>
+
+<button type="button" class="btn btn-primary pull-right" (click)="copy()">Save</button>

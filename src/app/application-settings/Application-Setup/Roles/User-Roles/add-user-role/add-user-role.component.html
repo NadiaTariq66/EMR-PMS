@@ -1,0 +1,105 @@
+
+  <div class="card-widget mt-15 mb-15">  
+  <div class="card-widget-header">
+    <span><i class="ic_grain" ></i> Assign User Role</span>
+    <div class="pull-right">
+      <button type="button" class="close-gray" aria-label="Close" (click)="closeUserRole()">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+  <div class="flex-container">
+    <div>Select Provider: <span class="fieldRequired">*</span></div>
+    <div>
+    <ng-select placeholder="Choose.." [clearable]="false" [(ngModel)]="user_id" (change)="onProviderChange($event)">
+      <ng-option [value]="obj.User.id" *ngFor="let obj of providersList">
+        {{obj.User.name}}
+      </ng-option>
+    </ng-select> 
+  </div>
+  </div>
+  <div class="modal-body pb-0">
+    <div class="mobel-body-content">
+      <div class="row">
+          <div class="col-6">
+            <div class="rolesContainer">
+              <div class="sub-title">
+                <h5 class="pull-left">Available Roles</h5>
+                <div class="search-item pull-right">
+                  <i></i>
+                  <!-- [(ngModel)]="availableRoles.filter" -->
+                  <input type="text" class="form-control searchField" placeholder=""  (paste)="onPaste($event)" (keyup)="filterList(availableRoles,$event)" >
+                </div>
+                <div class="clearfix"></div>
+              </div>
+
+              <div class="sub-header">
+                <div class="row">
+                  <div class="col-7">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" (change)="toggleSelectAll(availableRoles)" [(ngModel)]="availableRoles.selectAll" >
+                        <span class="checkmark"></span>
+                        <a (click)="sortList(availableRoles,'title')">Name <i [hidden]="availableRoles.list.length == 0 || availableRoles.sortBy != 'title'" class="fa fa-arrow-{{availableRoles.ascending?'up':'down'}}"> </i></a>
+
+                      </div>
+                    
+                  </div>
+                </div>
+              </div>
+            <ul class="list-unstyled">
+              <li *ngFor="let r of availableRoles.list ; let i = index">
+                <div class="row">
+                  <div class="col-7">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" [checked]="r.selected" [(ngModel)]="r.selected" (change)="toggleRole(availableRoles,r)" name="roles[]" >
+                        <span class="checkmark"></span>
+                        <label class="form-check-label" for="defaultCheck1">
+                          {{r.title}}
+                        </label>
+
+                      </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="next-btn"><button (click)="moveRolesToList(availableRoles,selectedRoles)"><i class="fa fa-arrow-right"></i></button></div>
+          </div>
+          <div class="col-6">
+            <div class="rolesContainer">
+            <div class="sub-title">
+              <h5>Selected Roles</h5>
+            </div>
+            <div class="sub-header">
+              <div class="row">
+                <div class="col-7">
+
+                  <div class="form-check">
+                      <input type="checkbox" (change)="toggleSelectAll(selectedRoles)" [(ngModel)]="selectedRoles.selectAll" />
+                        <span class="checkmark"></span>
+                        <a (click)="sortList(selectedRoles,'title')">Name <i [hidden]="selectedRoles.list.length == 0 || selectedRoles.sortBy != 'title'" class="fa fa-arrow-{{selectedRoles.ascending?'up':'down'}}"></i></a>
+
+                      </div>
+
+                </div>
+              </div>
+            </div>
+            <ul class="list-unstyled">
+                <li *ngFor="let s of selectedRoles.list; let i = index">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" [checked]="s.selected" [(ngModel)]="s.selected" (change)="toggleRole(selectedRoles,s)" name="selSpecialities[]" >
+                    <span class="checkmark"></span>
+                      <label class="form-check-label" for="defaultCheck1">
+                        {{s.title}}
+                      </label>
+                    </div>
+                </li>
+              </ul>
+          </div>
+          <div class="back-btn"><button (click)="moveRolesToList(selectedRoles,availableRoles)"><i class="fa fa-arrow-left"></i></button></div>
+        </div>
+        </div>
+      </div>
+  </div>
+    <div class="text-right"><button type="button" class="btn btn-success" [disabled]="selectedRoles.list.length == 0" (click)="saveList()">Assign</button></div>
+  </div>

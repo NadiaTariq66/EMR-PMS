@@ -1,0 +1,10 @@
+.hospic_ic {
+    float: right !important;
+    margin-top: -5px;
+    
+}
+.disable {
+    position: absolute;
+    top: 13px;
+    right: 62px;
+  }

@@ -1,0 +1,6 @@
+.provider-roles-list > ul li:nth-child(1), .provider-roles-list-body a div:nth-child(1){width: 17%;}
+.provider-roles-list > ul li:nth-child(2), .provider-roles-list-body a div:nth-child(2){width: 25%;}
+.provider-roles-list > ul li:nth-child(3), .provider-roles-list-body a div:nth-child(3){width: 15%;}
+.provider-roles-list > ul li:nth-child(4), .provider-roles-list-body a div:nth-child(4){width: 12%;}
+.provider-roles-list > ul li:nth-child(5), .provider-roles-list-body a div:nth-child(5){width: 16%;}
+.provider-roles-list > ul li:nth-child(6), .provider-roles-list-body a div:nth-child(6){width: 15%;}

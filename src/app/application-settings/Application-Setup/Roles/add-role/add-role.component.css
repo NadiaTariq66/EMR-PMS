@@ -1,0 +1,59 @@
+.collapse-panel {
+    background-color: #e3e3e3;
+    font-size: 13px;
+    font-weight: 300;
+    color: #666;
+    display: block;
+    width: 100%;
+    border-bottom: 1px solid #d2d2d2;
+}
+.collapse-panel > div {
+    display: table-cell;
+    padding: 9px 12px;
+    vertical-align: middle;
+}
+
+.collapse-panel span {
+    font-weight: 600;
+}
+.collapse-panel .checkbox-col {
+    width: 25px;
+}
+
+.collapse-btn {
+    background: url('../../../../../assets/images/arrow_down.png') no-repeat;
+    font-size: 0;
+    width: 12px;
+    height: 10px;
+    display: block;
+    background-size: 100%;
+    -ms-transform: rotate(180deg); /* IE 9 */
+    -webkit-transform: rotate(180deg); /* Safari 3-8 */
+    transform: rotate(180deg);
+    -webkit-transition: all .2s ease;
+	-o-transition: all .2s ease;
+	transition: all .2s ease;
+}
+.collapse-btn.active {
+
+    -ms-transform: rotate(0deg); /* IE 9 */
+    -webkit-transform: rotate(0deg); /* Safari 3-8 */
+    transform: rotate(0deg);
+}
+
+.selected-link {
+    color: #00acc1;
+    font-size: 14px;
+    font-weight: normal !important;
+    cursor: pointer;
+}
+
+.module-title{
+    width: 90%;
+}
+.inline{
+    display: inline;
+}
+.table-data {
+    max-width: 230px;
+}

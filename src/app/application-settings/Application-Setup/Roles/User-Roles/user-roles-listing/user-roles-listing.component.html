@@ -1,0 +1,57 @@
+
+<div class="card-widget mb-15">
+  <div class="card-widget-header">
+      <i class="ic_grain"></i> User Roles
+      <div class="add-patient-dropdown">
+        <a [routerLink]="['/setting/application-setup/assign-user-role']" placement="top" ngbTooltip="Assign"  class="ic_add_large"></a>
+      </div>
+      <app-search-options [searchOptions]="searchOptions" [defaultOptions]="defaultOptions"  (dynamicForm)="getFormObject($event)"></app-search-options>
+      
+      
+    <div class="pull-right">
+    <div class="patient-search pull-left">
+      <form>
+          <input type="text" class="form-control" name="practiceUserSearch" id="practiceUserSearch" aria-describedby="practiceUserSearch" placeholder="Search User" [(ngModel)]="practiceUserSearchField" />
+          <button (click)="clearKeywordSearch()" *ngIf="practiceUserSearchField!=''" type="button" class="close-gray clear-input-group" aria-label="Close">
+              <span aria-hidden="true"></span>
+          </button>
+          <button  class="btn patient-search-btn" type="submit"><i></i></button>
+          <div class="clearfix"></div>
+      </form>
+    </div>
+    </div>
+    <div class="clearfix"></div>
+    </div>
+<div class="card-widget-body">
+
+  <app-search-form [formData]="searchForm" [defaultSearch]="defaultSearch" [extraParams]="advancedSearchParams" (results)="getAdvancedSearchResults($event)" ></app-search-form>
+
+  <div class="list practice-users-list mt-20">
+    <ul>
+      <li (click)="sortTable('name',order['name'])" [ngClass]="{ 'desc': (order[path[0]] == -1 && path[0]=='name') , 'asc': (order[path[0]] == 1 && path[0]=='name')}">User</li>
+      <li (click)="sortTable('email',order['email'])" [ngClass]="{ 'desc': (order[path[0]] == -1 && path[0]=='email') , 'asc': (order[path[0]] == 1 && path[0]=='email')}">Email</li>
+      <li (click)="sortTable('DOB',order['DOB'])" [ngClass]="{ 'desc': (order[path[0]] == -1 && path[0]=='DOB') , 'asc': (order[path[0]] == 1 && path[0]=='DOB')}">Date of Birth</li>
+      <li (click)="sortTable('roles',order['roles'])" [ngClass]="{ 'desc': (order[path[0]] == -1 && path[0]=='roles') , 'asc': (order[path[0]] == 1 && path[0]=='roles')}">Roles</li>
+    </ul>
+  </div>
+
+  <div class="list-body practice-users-list-body list-body active" *ngFor="let practiceUser of practiceUsersList | Sorting:path:order[path[0]] | Filter:practiceUserSearchField:localFilterParams">
+    <a (click)="selectedIndex=practiceUser.id" [ngClass]="{'active':selectedIndex==practiceUser.id}">
+      <div>{{practiceUser.name}}</div>
+      <div>{{practiceUser.email}}</div>
+    <div>{{practiceUser.DOB | date:'MM/dd/yyyy'}}</div>
+    <div>{{practiceUser.roles}}</div>
+    </a>
+    <ul ngbDropdown #listDropdown="ngbDropdown" class="navbar-nav actionLinks">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" ngbDropdownToggle ></a>
+          <ul ngbDropdownMenu class="dropdown-menu" aria-labelledby="navbarDropdown">
+              <li><a class="dropdown-item" (click)="editPracticeUser(practiceUser);" ><i class=" action-edit"></i> Edit</a></li>
+          </ul>
+        </li>
+      </ul>
+  </div>
+</div>
+</div>
+
+

@@ -1,0 +1,75 @@
+
+<div class="card-widget mb-15">
+  <div class="card-widget-header">
+      <i class="ic_grain"></i> Roles
+      <div class="add-patient-dropdown">
+        <a [routerLink]="['/setting/application-setup/add-role']" placement="top" ngbTooltip="Add Role"  class="ic_add_large"></a>
+      </div>
+      <app-search-options [searchOptions]="searchOptions" [defaultOptions]="defaultOptions"  (dynamicForm)="getFormObject($event)"></app-search-options>
+      
+      
+    <div class="pull-right">
+    <div class="patient-search pull-left">
+      <form (ngSubmit)="searchkeywordProviderRoles()">
+          <input (keyup)="checkKeywordSearch($event)" type="text" class="form-control" name="providerRoleSearch" id="providerRoleSearch" aria-describedby="providerRoleSearch" placeholder="Search Role" [(ngModel)]="providerRoleSearchField" />
+          <button (click)="clearKeywordSearch()" *ngIf="providerRoleSearchField!=''" type="button" class="close-gray clear-input-group" aria-label="Close">
+              <span aria-hidden="true"></span>
+          </button>
+          <button  class="btn patient-search-btn" type="submit"><i></i></button>
+          <div class="clearfix"></div>
+      </form>
+    </div>
+    </div>
+    <div class="clearfix"></div>
+    </div>
+<div class="card-widget-body">
+
+  <app-search-form [formData]="searchForm" [defaultSearch]="defaultSearch" [extraParams]="advancedSearchParams" (results)="getAdvancedSearchResults($event)" ></app-search-form>
+
+  <div class="list provider-roles-list mt-20">
+    <ul>
+      <li (click)="sortTable('title',order['title'])" [ngClass]="{ 'desc': (order[path[0]] == -1 && path[0]=='title') , 'asc': (order[path[0]] == 1 && path[0]=='title')}">Title</li>
+      <li (click)="sortTable('description',order['description'])" [ngClass]="{ 'desc': (order[path[0]] == -1 && path[0]=='description') , 'asc': (order[path[0]] == 1 && path[0]=='description')}">Description</li>
+      <li (click)="sortTable('created',order['created'])" [ngClass]="{ 'desc': (order[path[0]] == -1 && path[0]=='created') , 'asc': (order[path[0]] == 1 && path[0]=='created')}">Created on</li>
+      <li (click)="sortTable('is_system_defined',order['is_system_defined'])" [ngClass]="{ 'desc': (order[path[0]] == -1 && path[0]=='is_system_defined') , 'asc': (order[path[0]] == 1 && path[0]=='is_system_defined')}">System Defined</li>
+      <li (click)="sortTable('user_type_name',order['user_type_name'])" [ngClass]="{ 'desc': (order[path[0]] == -1 && path[0]=='user_type_name') , 'asc': (order[path[0]] == 1 && path[0]=='user_type_name')}">User Type</li>
+      <li (click)="sortTable('active',order['active'])" [ngClass]="{ 'desc': (order[path[0]] == -1 && path[0]=='active') , 'asc': (order[path[0]] == 1 && path[0]=='active')}">Status</li>
+    </ul>
+  </div>
+
+  <div class="list-body provider-roles-list-body list-body active" *ngFor="let providerRole of providerRolesList | Sorting:path:order[path[0]]">
+    <a (click)="selectedIndex=providerRole.id" [ngClass]="{'active':selectedIndex==providerRole.id}">
+      <div>{{providerRole.title}}</div>
+      <div>{{providerRole.description}}</div>
+      <div>{{providerRole.created | _Date:'MM/dd/yyyy h:mm a'}}</div>
+      <div>{{providerRole.is_system_defined ? 'Yes' : 'No'}}</div>
+      <div>{{providerRole.user_type_name}}</div>
+      <div *ngIf="providerRole.active"><span class="status-icon active"></span> Active</div>
+			<div *ngIf="!providerRole.active"><span class="status-icon "></span>Inactive</div>
+    </a>
+    <ul ngbDropdown #listDropdown="ngbDropdown" class="navbar-nav actionLinks">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" ngbDropdownToggle ></a>
+          <ul ngbDropdownMenu class="dropdown-menu" aria-labelledby="navbarDropdown">
+              <li><a class="dropdown-item" (click)="editProviderRole(providerRole);" ><i class=" action-edit"></i> Edit Role</a></li>
+              <li><a class="dropdown-item" (click)="copyProviderRole(copyRolePopupContent,providerRole);" ><i class=" fa fa-clipboard"></i> Copy Role</a></li>
+          </ul>
+        </li>
+      </ul>
+  </div>
+</div>
+</div>
+
+<ng-template #copyRolePopupContent let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Save Role As</h4>
+    <button type="button" class="close-gray" aria-label="Close" (click)="c('Cross click')">
+      <span aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="sm-modal-body">
+    <app-copy-role [popupSettings]="this.popupSettings" [roleObj]="roleObj" (onCopyRole)="onCopyProviderRole($event)"></app-copy-role>
+  </div>
+</ng-template>
+
+
